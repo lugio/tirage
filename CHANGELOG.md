@@ -12,6 +12,9 @@ Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), ver
 - `serde_json` 1.0.157 (RUSTSEC-2026-0649, RUSTSEC-2026-0650, RUSTSEC-2026-0659) : le serveur lit du JSON reçu des collecteurs, dont une partie est conservée brute (`RawValue`).
 - `url` 2.5.9 (RUSTSEC-2026-0592) ; `pin-project-lite` 0.2.19 (version 0.2.17 retirée de crates.io).
 
+### Dépendances
+- `jiff` 1.x (première version stable ; `Zoned` renommé `ZonedDateTime`), `rusqlite` 0.43, `toml` 1.2.3, `ureq` 3.5.2 (remplace la PR Dependabot #9).
+
 ## [0.3.0] - 2026-11-10
 Profils de copieurs ouverts aux contributions.
 

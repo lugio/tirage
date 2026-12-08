@@ -292,7 +292,7 @@ pub fn evolution(
     };
     for (ms, mode, pages) in detail {
         if let Ok(t) = Timestamp::from_millisecond(*ms) {
-            poser(&cle(t.to_zoned(fuseau.clone()).date()), mode, *pages);
+            poser(&cle(t.to_zoned_datetime(fuseau.clone()).date()), mode, *pages);
         }
     }
     for (mois, mode, pages) in archives {
@@ -306,7 +306,7 @@ pub fn activite_horaire(detail: &[(i64, String, i64)], fuseau: &TimeZone) -> [[i
     let mut grille = [[0; 24]; 7];
     for (ms, _, pages) in detail {
         if let Ok(t) = Timestamp::from_millisecond(*ms) {
-            let z = t.to_zoned(fuseau.clone());
+            let z = t.to_zoned_datetime(fuseau.clone());
             let jour = z.weekday().to_monday_zero_offset() as usize;
             if let Some(case) = grille
                 .get_mut(jour)
@@ -331,7 +331,7 @@ pub fn minutes_ouvrees(
     let date = |ms| {
         Timestamp::from_millisecond(ms)
             .ok()
-            .map(|t| t.to_zoned(fuseau.clone()).date())
+            .map(|t| t.to_zoned_datetime(fuseau.clone()).date())
     };
     let (Some(mut d), Some(fin)) = (date(depuis_ms), date(jusqu_ms)) else {
         return 0;
@@ -344,7 +344,7 @@ pub fn minutes_ouvrees(
         };
         Some(
             jour.at(heure, 0, 0, 0)
-                .to_zoned(fuseau.clone())
+                .to_zoned_datetime(fuseau.clone())
                 .ok()?
                 .timestamp()
                 .as_millisecond(),
