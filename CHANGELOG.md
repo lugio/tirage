@@ -8,6 +8,10 @@ Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), ver
 - L'axe d'organisation lu dans l'annuaire (par défaut `company`) s'appelle désormais **site** : option `attribut_site` de `[annuaire]`, pages `/sites/…`, axe « Site » des rapports et du CSV. La base passe en version 5 au démarrage (colonne renommée, données gardées). **Mise à jour** : renommer l'option de l'axe en `attribut_site` dans la configuration du serveur, sinon il refuse de démarrer.
 - Jeux d'essai et captures : services fictifs génériques (Atelier, Commercial, Logistique, Direction).
 
+### Sécurité
+- `serde_json` 1.0.157 (RUSTSEC-2026-0649, RUSTSEC-2026-0650, RUSTSEC-2026-0659) : le serveur lit du JSON reçu des collecteurs, dont une partie est conservée brute (`RawValue`).
+- `url` 2.5.9 (RUSTSEC-2026-0592) ; `pin-project-lite` 0.2.19 (version 0.2.17 retirée de crates.io).
+
 ## [0.3.0] - 2026-11-10
 Profils de copieurs ouverts aux contributions.
 
