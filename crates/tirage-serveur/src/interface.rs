@@ -310,7 +310,7 @@ impl Interface {
         let Ok(t) = Timestamp::from_millisecond(maintenant_ms) else {
             return h;
         };
-        let jour = t.to_zoned(self.fuseau.clone()).date();
+        let jour = t.to_zoned_datetime(self.fuseau.clone()).date();
         let mois = jour.first_of_month();
         let fin_precedent = mois.yesterday().unwrap_or(mois);
         let plages = [
@@ -358,7 +358,7 @@ impl Interface {
         Timestamp::from_millisecond(ms).map_or_else(
             |_| "date invalide".to_owned(),
             |t| {
-                t.to_zoned(self.fuseau.clone())
+                t.to_zoned_datetime(self.fuseau.clone())
                     .strftime("%d/%m/%Y %H:%M")
                     .to_string()
             },
@@ -619,7 +619,7 @@ impl Periode {
     fn lire(d: &Demande, maintenant_ms: i64, fuseau: &TimeZone) -> Result<Periode, String> {
         let aujourd_hui = Timestamp::from_millisecond(maintenant_ms)
             .map_err(|_| "horloge invalide".to_owned())?
-            .to_zoned(fuseau.clone())
+            .to_zoned_datetime(fuseau.clone())
             .date();
         let lire = |v: &Option<String>, defaut: Date| match v.as_deref().map(str::trim) {
             None | Some("") => Ok(defaut),
@@ -637,7 +637,7 @@ impl Periode {
             return Err("La période ne peut pas dépasser dix ans.".into());
         }
         let debut = |j: Date| {
-            j.to_zoned(fuseau.clone())
+            j.to_zoned_datetime(fuseau.clone())
                 .map(|z| z.timestamp().as_millisecond())
                 .map_err(|_| "Date hors limites.".to_owned())
         };
@@ -2034,7 +2034,7 @@ async fn detail(
     // Sans date demandée : tout le détail encore conservé.
     let du_conserve = limite_ms(maintenant, i.detail_mois, &i.fuseau)
         .and_then(|ms| Timestamp::from_millisecond(ms).ok())
-        .and_then(|t| t.to_zoned(i.fuseau.clone()).date().tomorrow().ok())
+        .and_then(|t| t.to_zoned_datetime(i.fuseau.clone()).date().tomorrow().ok())
         .map(|d| d.to_string());
     let demande = Demande {
         du: d.du.filter(|v| !v.trim().is_empty()).or(du_conserve),

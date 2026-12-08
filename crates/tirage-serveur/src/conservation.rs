@@ -14,7 +14,7 @@ use crate::config::ConfigConservation;
 pub fn limite_ms(maintenant_ms: i64, mois: u32, fuseau: &TimeZone) -> Option<i64> {
     Timestamp::from_millisecond(maintenant_ms)
         .ok()?
-        .to_zoned(fuseau.clone())
+        .to_zoned_datetime(fuseau.clone())
         .checked_sub(i64::from(mois).months())
         .ok()
         .map(|z| z.timestamp().as_millisecond())
@@ -24,7 +24,7 @@ pub fn limite_ms(maintenant_ms: i64, mois: u32, fuseau: &TimeZone) -> Option<i64
 pub fn mois_de(ms: i64, fuseau: &TimeZone) -> String {
     Timestamp::from_millisecond(ms).map_or_else(
         |_| "0000-00".to_owned(),
-        |t| t.to_zoned(fuseau.clone()).strftime("%Y-%m").to_string(),
+        |t| t.to_zoned_datetime(fuseau.clone()).strftime("%Y-%m").to_string(),
     )
 }
 
